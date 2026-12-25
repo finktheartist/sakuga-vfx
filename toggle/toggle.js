@@ -429,7 +429,7 @@ class SakugaToggle extends fx.Base {
     if (!this.C || (this.idle += dt) > 0.25) { this.idle = 0; this.check(); }
     if (!this.still) {
       this.acc += dt * FPS;
-      while (this.acc >= 0.999) {
+      while (this.acc >= 0.97) { // under 1, so rounded frame timestamps cannot miss a beat
         this.acc -= 1; this.stale = true; const n = this.now, end = n.on ? ON_END : OFF_END;
         n.f = Math.min(n.held ? (n.on ? 3 : 1) : end, n.f + n.rate); if (n.f <= 0 && n.rate < 0) { const w = this.was; this.rest(!n.on); this.was = w; }
         const w = this.was; if (w) { w.f += 1; if (w.on) w.k -= 0.2; if (w.f >= (w.on ? ON_END : OFF_END) || w.k <= 0.01) this.was = null; }
